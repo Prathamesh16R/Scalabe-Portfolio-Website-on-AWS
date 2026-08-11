@@ -1,0 +1,77 @@
+name: Deploy Scalable Portfolio to AWS S3 & CloudFront
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  validate-and-deploy:
+    name: Validate IaC & Deploy to AWS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # ------------------------------------------------------------------------
+      # Step 1: Validate Terraform IaC Syntax
+      # ------------------------------------------------------------------------
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.0
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive ./terraform
+
+      - name: Terraform Init & Validate
+        run: |
+          cd ./terraform
+          terraform init -backend=false
+          terraform validate
+
+      # ------------------------------------------------------------------------
+      # Step 2: Configure AWS Credentials (OIDC / IAM Access Keys)
+      # ------------------------------------------------------------------------
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      # ------------------------------------------------------------------------
+      # Step 3: Deploy Static Web Assets to AWS S3
+      # ------------------------------------------------------------------------
+      - name: Sync Static Assets to S3 Origin
+        env:
+          S3_BUCKET: ${{ secrets.AWS_S3_BUCKET_NAME }}
+        run: |
+          echo "Syncing HTML, CSS, JS to s3://${S3_BUCKET}..."
+          aws s3 sync . s3://${S3_BUCKET} \
+            --exclude "*.git*" \
+            --exclude "terraform/*" \
+            --exclude "cloudformation/*" \
+            --exclude "security/*" \
+            --exclude "docs/*" \
+            --exclude "README.md" \
+            --delete
+
+      # ------------------------------------------------------------------------
+      # Step 4: Invalidate CloudFront CDN Cache
+      # ------------------------------------------------------------------------
+      - name: Invalidate CloudFront CDN Cache
+        env:
+          CLOUDFRONT_DIST_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          echo "Triggering CloudFront CDN Cache Invalidation for Distribution: ${CLOUDFRONT_DIST_ID}"
+          aws cloudfront create-invalidation \
+            --distribution-id ${CLOUDFRONT_DIST_ID} \
+            --paths "/*"

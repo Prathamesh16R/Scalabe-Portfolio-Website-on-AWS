@@ -1,0 +1,12 @@
+# Example Terraform Variables File
+# Rename this file to 'terraform.tfvars' and customize values
+
+aws_region             = "us-east-1"
+dr_aws_region          = "eu-west-1"
+environment            = "production"
+bucket_name            = "prathamesh-scalable-portfolio-aws-2026"
+cloudfront_price_class = "PriceClass_100"
+
+# Optional Custom Domain (Uncomment if using Route 53 domain name)
+# custom_domain_name   = "portfolio.prathameshcloud.com"
+# domain_zone_name     = "prathameshcloud.com"

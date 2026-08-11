@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Asset Not Found | AWS CloudFront CDN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .error-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .error-card {
+      max-width: 580px;
+      padding: 3rem 2rem;
+    }
+    .error-code {
+      font-size: 6rem;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      background: linear-gradient(135deg, var(--aws-orange), var(--red-alert));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <div class="glass-panel error-card">
+      <div class="error-code">404</div>
+      <h2><i class="fa-solid fa-cloud-rain text-orange"></i> Edge Cache Object Not Found</h2>
+      <p class="text-muted mt-2 mb-4">
+        The requested URL was not found on the AWS S3 origin server. CloudFront custom error response rules intercepted this request.
+      </p>
+      <div class="badge badge-info mb-4" style="font-family: var(--font-code);">
+        HTTP/2 404 Not Found - AWS CloudFront PoP Response
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-primary">
+          <i class="fa-solid fa-house"></i> Return to Portfolio Home
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

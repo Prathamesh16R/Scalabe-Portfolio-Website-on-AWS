@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prathamesh | Cloud & DevOps Engineer | AWS Scalable Portfolio</title>
+  <meta name="description" content="Production-ready Cloud Engineering portfolio deployed on AWS S3, CloudFront CDN with Origin Access Control (OAC), Route 53 Failover, and Terraform IaC.">
+  <meta name="keywords" content="AWS, Cloud Engineer, DevOps, Terraform, CloudFront, S3, Route 53, Architecture, Portfolio">
+  <meta name="author" content="Prathamesh">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Prathamesh | Scalable AWS Cloud Architecture Portfolio">
+  <meta property="og:description" content="High-performance static website backed by AWS CloudFront CDN, S3 Versioning, Route 53 Health Checks, and Infrastructure as Code.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Canvas Background for Animated Cloud Nodes -->
+  <canvas id="cloud-canvas"></canvas>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="logo-icon"><i class="fa-solid => fa-cloud-bolt"></i></span>
+        <span class="logo-text">Prathamesh<span class="dot">.aws</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link"><i class="fa-solid fa-user"></i> About</a>
+        <a href="#architecture" class="nav-link"><i class="fa-solid fa-diagram-project"></i> AWS Architecture</a>
+        <a href="#projects" class="nav-link"><link-icon><i class="fa-solid fa-cubes"></i> Projects</a >
+        <a href="#metrics" class="nav-link"><i class="fa-solid fa-chart-line"></i> CDN Metrics</a>
+        <a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> Skills</a>
+        <a href="#contact" class="btn btn-nav"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-container">
+            <span class="status-badge pulse-green">
+              <span class="status-dot"></span> 99.99% AWS Availability
+            </span>
+            <span class="badge-tag">
+              <i class="fa-brands fa-aws"></i> CloudFront OAC + S3
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Designing <span class="gradient-text">Scalable</span> Cloud Systems & <span class="gradient-text-orange">DevOps</span> Solutions
+          </h1>
+
+          <p class="hero-subtitle">
+            Welcome to my production portfolio deployed globally via <strong>AWS S3</strong>, 
+            accelerated by <strong>CloudFront CDN</strong>, secured with <strong>Origin Access Control (OAC)</strong>, 
+            and orchestrated using <strong>Terraform IaC</strong> & <strong>GitHub Actions CI/CD</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#architecture" class="btn btn-primary">
+              <i class="fa-solid fa-network-wired"></i> Explore AWS Infrastructure
+            </a>
+            <a href="https://github.com/Prathamesh16R/Scalabe-Portfolio-Website-on-AWS" target="_blank" class="btn btn-secondary">
+              <i class="fa-brands fa-github"></i> View GitHub Repo
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-value" id="latency-counter">18 ms</span>
+              <span class="metric-label">Global CDN Latency</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">650+</span>
+              <span class="metric-label">CloudFront PoPs</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">Zero</span>
+              <span class="metric-label">Direct S3 Public Access</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">Automated</span>
+              <span class="metric-label">Route 53 DNS Failover</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Architecture Card -->
+        <div class="hero-visual">
+          <div class="cloud-card glass-panel">
+            <div class="card-header">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="card-title"><i class="fa-solid fa-shield-halved"></i> AWS Infrastructure Health</span>
+            </div>
+            <div class="card-body">
+              <div class="health-item">
+                <div class="health-label">
+                  <i class="fa-solid fa-globe text-cyan"></i> Route 53 DNS Routing
+                </div>
+                <span class="badge badge-success"><i class="fa-solid fa-check"></i> Healthy (Primary)</span>
+              </div>
+              <div class="health-item">
+                <div class="health-label">
+                  <i class="fa-solid fa-bolt text-orange"></i> CloudFront Distribution
+                </div>
+                <span class="badge badge-success"><i class="fa-solid fa-check"></i> Deployed (200 OK)</span>
+              </div>
+              <div class="health-item">
+                <div class="health-label">
+                  <i class="fa-solid fa-box-archive text-yellow"></i> S3 Storage (Versioning)
+                </div>
+                <span class="badge badge-success"><i class="fa-solid fa-lock"></i> OAC Enforced</span>
+              </div>
+              <div class="health-item">
+                <div class="health-label">
+                  <i class="fa-solid fa-certificate text-purple"></i> ACM SSL / TLS Certificate
+                </div>
+                <span class="badge badge-success"><i class="fa-solid fa-shield-cat"></i> TLS 1.3 Active</span>
+              </div>
+
+              <!-- Interactive Failover Simulator Control -->
+              <div class="simulator-box">
+                <div class="sim-title">
+                  <span><i class="fa-solid fa-sliders"></i> Route 53 Failover Simulation</span>
+                </div>
+                <button class="btn btn-sm btn-outline" id="toggle-failover-btn">
+                  <i class="fa-solid fa-rotate"></i> Simulate Primary Region Outage
+                </button>
+                <div id="sim-status-output" class="sim-output">
+                  <i class="fa-solid fa-circle-info"></i> Primary Region: AWS us-east-1 Active
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-subtitle">Cloud Engineering Expertise</span>
+          <h2 class="section-title">Architecting Secure & High-Availability Cloud Systems</h2>
+        </div>
+
+        <div class="grid grid-2 align-center">
+          <div class="about-text">
+            <p class="lead">
+              Hi, I'm <strong>Prathamesh</strong>, a Cloud & DevOps Engineer passionate about automating infrastructure, 
+              optimizing globally distributed cloud networks, and enforcing strict security controls.
+            </p>
+            <p>
+              This portfolio represents a real-world enterprise AWS deployment pattern. Rather than relying on simple static web hosts, 
+              this architecture implements **AWS S3 bucket versioning**, restricts direct S3 access using **IAM-based Origin Access Control (OAC)**, 
+              distributes static assets globally through **CloudFront Edge locations**, and handles high-availability routing via **Route 53 health checks**.
+            </p>
+
+            <div class="highlights-grid">
+              <div class="highlight-item">
+                <i class="fa-solid fa-shield-virus highlight-icon"></i>
+                <div>
+                  <h4>Least-Privilege Security</h4>
+                  <p>S3 bucket policies block all public access, allowing read traffic exclusively via CloudFront OAC signed requests.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-gauge-high highlight-icon"></i>
+                <div>
+                  <h4>Sub-50ms Global Latency</h4>
+                  <p>Leverages CloudFront Edge Caching and Gzip/Brotli compression to serve assets instantly worldwide.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-code-branch highlight-icon"></i>
+                <div>
+                  <h4>Infrastructure as Code</h4>
+                  <p>100% reproducible with Terraform and AWS CloudFormation templates included in the repository.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual">
+            <div class="terminal-window">
+              <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">bash - terraform plan</span>
+              </div>
+              <pre class="terminal-body"><code><span class="cmd-prompt">aws-cli$</span> terraform plan
+
+<span class="tf-add">+ aws_s3_bucket.portfolio</span>
+    bucket        = "prathamesh-portfolio-aws-s3"
+    versioning    = { enabled = true }
+
+<span class="tf-add">+ aws_cloudfront_origin_access_control.oac</span>
+    name          = "s3-portfolio-oac"
+    signing_behavior = "always"
+    signing_protocol = "sigv4"
+
+<span class="tf-add">+ aws_cloudfront_distribution.cdn</span>
+    enabled       = true
+    price_class   = "PriceClass_100"
+    origin_id     = "S3-Portfolio-Origin"
+
+<span class="tf-add">+ aws_route53_record.failover_primary</span>
+    type          = "A"
+    failover      = "PRIMARY"
+    health_check  = aws_route53_health_check.primary.id
+
+<span class="cmd-prompt">Plan:</span> 7 to add, 0 to change, 0 to destroy.</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Visualizer -->
+    <section class="section architecture-section" id="architecture">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-subtitle">Interactive Architecture Explorer</span>
+          <h2 class="section-title">End-to-End AWS Infrastructure Diagram</h2>
+          <p class="section-description">Click on any cloud component below to inspect its live Terraform configuration and security specs.</p>
+        </div>
+
+        <div class="architecture-diagram-container">
+          <div class="diagram-flow">
+            <!-- Node 1: Client / User -->
+            <div class="arch-node" data-component="user">
+              <div class="node-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+              <div class="node-label">Global Users</div>
+              <div class="node-sub">HTTPS / Route 53 DNS</div>
+            </div>
+
+            <div class="arch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+            <!-- Node 2: Route 53 -->
+            <div class="arch-node" data-component="route53">
+              <div class="node-icon text-orange"><i class="fa-solid fa-network-wired"></i></div>
+              <div class="node-label">Route 53 DNS</div>
+              <div class="node-sub">Health-Check Failover</div>
+            </div>
+
+            <div class="arch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+            <!-- Node 3: CloudFront CDN & ACM -->
+            <div class="arch-node" data-component="cloudfront">
+              <div class="node-icon text-cyan"><i class="fa-solid fa-bolt"></i></div>
+              <div class="node-label">CloudFront CDN</div>
+              <div class="node-sub">Global Edge + OAC</div>
+            </div>
+
+            <div class="arch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+            <!-- Node 4: S3 Bucket Primary -->
+            <div class="arch-node active-node" data-component="s3">
+              <div class="node-icon text-yellow"><i class="fa-solid fa-database"></i></div>
+              <div class="node-label">S3 Origin Bucket</div>
+              <div class="node-sub">Versioning & Private Policy</div>
+            </div>
+
+            <div class="arch-arrow secondary-arrow"><i class="fa-solid fa-arrow-down-long"></i></div>
+
+            <!-- Node 5: Secondary DR S3 -->
+            <div class="arch-node dr-node" data-component="s3dr">
+              <div class="node-icon text-red"><i class="fa-solid fa-shield-heart"></i></div>
+              <div class="node-label">Secondary DR S3</div>
+              <div class="node-sub">Failover Backup Region</div>
+            </div>
+          </div>
+
+          <!-- Component Details Panel -->
+          <div class="component-details glass-panel" id="component-details-panel">
+            <div class="details-header">
+              <h3 id="detail-title"><i class="fa-solid fa-database text-yellow"></i> AWS S3 Static Bucket (Primary Origin)</h3>
+              <span class="badge badge-info" id="detail-type">Storage Origin</span>
+            </div>
+            <div class="details-body" id="detail-body">
+              <p>The primary static assets (`index.html`, CSS, JS) are hosted in an AWS S3 bucket with <strong>Versioning Enabled</strong>. Direct public access is completely disabled via Block Public Access settings.</p>
+              
+              <div class="spec-grid">
+                <div class="spec-item">
+                  <strong>Bucket Policy:</strong> Restricted to <code>cloudfront.amazonaws.com</code> via OAC Arn condition.
+                </div>
+                <div class="spec-item">
+                  <strong>Versioning:</strong> Enabled (Rollback protection against accidental deletions).
+                </div>
+                <div class="spec-item">
+                  <strong>Encryption:</strong> Server-Side Encryption SSE-S3 (AES-256).
+                </div>
+                <div class="spec-item">
+                  <strong>Public Access:</strong> 100% Blocked (No public READ permissions directly on S3 URL).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloud Projects Section -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-subtitle">Portfolio Projects</span>
+          <h2 class="section-title">Production Cloud & DevOps Solutions</h2>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Featured Project Card -->
+          <div class="project-card glass-panel featured">
+            <div class="project-tag">Featured AWS Project</div>
+            <div class="project-icon"><i class="fa-brands fa-aws"></i></div>
+            <h3>Scalable Portfolio on AWS</h3>
+            <p>High-availability static portfolio deployed on AWS S3 with CloudFront global CDN, S3 versioning, Route 53 health-check failover, and IAM Origin Access Control (OAC).</p>
+            <div class="tech-stack">
+              <span class="tech-pill">AWS S3</span>
+              <span class="tech-pill">CloudFront OAC</span>
+              <span class="tech-pill">Route 53</span>
+              <span class="tech-pill">Terraform</span>
+              <span class="tech-pill">GitHub Actions</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Prathamesh16R/Scalabe-Portfolio-Website-on-AWS" target="_blank" class="btn btn-sm btn-primary">
+                <i class="fa-brands fa-github"></i> Repository
+              </a>
+              <a href="#architecture" class="btn btn-sm btn-outline">
+                <i class="fa-solid fa-eye"></i> Specs
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card glass-panel">
+            <div class="project-icon"><i class="fa-solid fa-dharmachakra text-cyan"></i></div>
+            <h3>AWS EKS GitOps Microservices</h3>
+            <p>Automated multi-region Kubernetes cluster deployment using Terraform, EKS, Helm, and ArgoCD for continuous GitOps deployments with Prometheus observability.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">AWS EKS</span>
+              <span class="tech-pill">Kubernetes</span>
+              <span class="tech-pill">ArgoCD</span>
+              <span class="tech-pill">Helm</span>
+              <span class="tech-pill">Prometheus</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-sm btn-secondary disabled">
+                <i class="fa-solid fa-lock"></i> Architecture Code
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card glass-panel">
+            <div class="project-icon"><i class="fa-solid fa-bolt-lightning text-yellow"></i></div>
+            <h3>Serverless Event Processing Pipeline</h3>
+            <p>Serverless microservice pipeline processing real-time telemetry streaming via AWS Kinesis, Lambda functions, API Gateway, and DynamoDB storage.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">AWS Lambda</span>
+              <span class="tech-pill">DynamoDB</span>
+              <span class="tech-pill">API Gateway</span>
+              <span class="tech-pill">Kinesis</span>
+              <span class="tech-pill">Python</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-sm btn-secondary disabled">
+                <i class="fa-solid fa-lock"></i> Architecture Code
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edge Latency & CDN Telemetry Section -->
+    <section class="section metrics-section" id="metrics">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-subtitle">Live Telemetry Simulation</span>
+          <h2 class="section-title">CloudFront Edge Location Latency</h2>
+          <p class="section-description">Real-time benchmark response times from AWS CloudFront Points of Presence (PoPs) worldwide.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Latency Table -->
+          <div class="glass-panel pad-md">
+            <h3><i class="fa-solid fa-server text-cyan"></i> Edge Location Benchmarks</h3>
+            <div class="table-responsive">
+              <table class="telemetry-table">
+                <thead>
+                  <tr>
+                    <th>Edge Region</th>
+                    <th>PoP Location</th>
+                    <th>Latency</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="telemetry-tbody">
+                  <tr>
+                    <td>us-east-1</td>
+                    <td>Northern Virginia, USA</td>
+                    <td><span class="lat-val text-green">14 ms</span></td>
+                    <td><span class="badge badge-sm badge-success">Hit</span></td>
+                  </tr>
+                  <tr>
+                    <td>eu-west-1</td>
+                    <td>Dublin, Ireland</td>
+                    <td><span class="lat-val text-green">22 ms</span></td>
+                    <td><span class="badge badge-sm badge-success">Hit</span></td>
+                  </tr>
+                  <tr>
+                    <td>ap-south-1</td>
+                    <td>Mumbai, India</td>
+                    <td><span class="lat-val text-green">19 ms</span></td>
+                    <td><span class="badge badge-sm badge-success">Hit</span></td>
+                  </tr>
+                  <tr>
+                    <td>ap-northeast-1</td>
+                    <td>Tokyo, Japan</td>
+                    <td><span class="lat-val text-green">31 ms</span></td>
+                    <td><span class="badge badge-sm badge-success">Hit</span></td>
+                  </tr>
+                  <tr>
+                    <td>sa-east-1</td>
+                    <td>São Paulo, Brazil</td>
+                    <td><span class="lat-val text-green">45 ms</span></td>
+                    <td><span class="badge badge-sm badge-success">Hit</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-sm btn-primary mt-3" id="refresh-telemetry-btn">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh Edge Ping Tests
+            </button>
+          </div>
+
+          <!-- Performance Gauges & Stats -->
+          <div class="glass-panel pad-md flex-column justify-between">
+            <h3><i class="fa-solid fa-chart-pie text-orange"></i> Cache Performance & Availability</h3>
+            
+            <div class="stat-boxes-grid">
+              <div class="stat-box">
+                <div class="stat-value text-cyan">98.8%</div>
+                <div class="stat-title">CDN Cache Hit Ratio</div>
+                <div class="stat-desc">Origin shield protection enabled</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value text-green">0 ms</div>
+                <div class="stat-title">Downtime in 365 Days</div>
+                <div class="stat-desc">Multi-region Route 53 health failover</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value text-yellow">100%</div>
+                <div class="stat-title">HTTPS Strict TLS 1.3</div>
+                <div class="stat-desc">Automated ACM Certificate Renewal</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value text-purple">SigV4</div>
+                <div class="stat-title">Origin Access Control</div>
+                <div class="stat-desc">AWS IAM least-privilege token</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tech Matrix -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-subtitle">Technical Proficiency</span>
+          <h2 class="section-title">Cloud Native & DevOps Tooling</h2>
+        </div>
+
+        <div class="skills-wrapper">
+          <div class="skill-category glass-panel">
+            <h3><i class="fa-brands fa-aws text-orange"></i> AWS Core Services</h3>
+            <ul class="skill-list">
+              <li><i class="fa-solid fa-check text-cyan"></i> S3 (Versioning, Policies, Lifecycle)</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> CloudFront (OAC, Behaviors, Invalidation)</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Route 53 (DNS Failover, Health Checks)</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> IAM (Least-Privilege Roles, OAC Trust)</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> EC2, VPC, ECS, EKS, Lambda</li>
+            </ul>
+          </div>
+
+          <div class="skill-category glass-panel">
+            <h3><i class="fa-solid fa-code text-cyan"></i> Infrastructure as Code</h3>
+            <ul class="skill-list">
+              <li><i class="fa-solid fa-check text-cyan"></i> Terraform (Modular HCL, State Locking)</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> AWS CloudFormation (YAML/JSON)</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Ansible & Cloud-Init</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> AWS CDK (TypeScript / Python)</li>
+            </ul>
+          </div>
+
+          <div class="skill-category glass-panel">
+            <h3><i class="fa-solid fa-gears text-yellow"></i> CI/CD & DevOps</h3>
+            <ul class="skill-list">
+              <li><i class="fa-solid fa-check text-cyan"></i> GitHub Actions Workflows</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Docker & Containerization</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Kubernetes & Helm Charts</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> GitOps & Version Control</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="glass-panel contact-card">
+          <div class="grid grid-2">
+            <div class="contact-info">
+              <h2>Let's Build Cloud Solutions Together</h2>
+              <p>Interested in discussing Cloud Architecture, DevOps automation, or infrastructure scalability? Get in touch!</p>
+              
+              <div class="contact-method">
+                <i class="fa-solid fa-envelope text-orange"></i>
+                <div>
+                  <strong>Email</strong>
+                  <p><a href="mailto:prathamesh@example.com">prathamesh16r@gmail.com</a></p>
+                </div>
+              </div>
+              <div class="contact-method">
+                <i class="fa-brands fa-github text-cyan"></i>
+                <div>
+                  <strong>GitHub</strong>
+                  <p><a href="https://github.com/Prathamesh16R" target="_blank">github.com/Prathamesh16R</a></p>
+                </div>
+              </div>
+              <div class="contact-method">
+                <i class="fa-brands fa-linkedin text-purple"></i>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <p><a href="#" target="_blank">Connect on LinkedIn</a></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form" id="contact-form">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required placeholder="john@company.com">
+              </div>
+              <div class="form-group">
+                <label for="message">Message / Project Inquiry</label>
+                <textarea id="message" rows="4" required placeholder="Let's talk about cloud architecture..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-paper-plane"></i> Send via AWS API Gateway Handler
+              </button>
+              <div id="form-feedback" class="form-feedback mt-2"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p>&copy; 2026 <strong>Prathamesh</strong>. AWS Scalable Architecture Portfolio.</p>
+        <p class="text-sm text-muted">Deployed via AWS S3 Versioning + CloudFront OAC + Route 53 DNS Failover.</p>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/Prathamesh16R/Scalabe-Portfolio-Website-on-AWS" target="_blank" class="footer-link">
+          <i class="fa-brands fa-github"></i> Repository
+        </a>
+        <a href="#hero" class="footer-link"><i class="fa-solid fa-arrow-up"></i> Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

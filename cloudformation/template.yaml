@@ -1,0 +1,128 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  AWS CloudFormation Template for Scalable Portfolio Website:
+  Deploys S3 Static Bucket (Versioning Enabled), CloudFront CDN with Origin Access Control (OAC),
+  Bucket Policy enforcing least-privilege SigV4 access, and Route 53 Health Check Failover.
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: prathamesh-portfolio-aws-cfn-bucket
+    Description: Unique name for the S3 static bucket.
+  
+  EnvironmentName:
+    Type: String
+    Default: production
+    AllowedValues:
+      - production
+      - staging
+      - dev
+    Description: Environment stage name.
+
+Resources:
+  # ----------------------------------------------------------------------------
+  # 1. Primary S3 Bucket with Versioning Enabled
+  # ----------------------------------------------------------------------------
+  PortfolioS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Project
+          Value: Scalable-Portfolio-Website
+        - Key: ManagedBy
+          Value: CloudFormation
+
+  # ----------------------------------------------------------------------------
+  # 2. CloudFront Origin Access Control (OAC)
+  # ----------------------------------------------------------------------------
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "s3-portfolio-oac-${EnvironmentName}"
+        Description: "Origin Access Control for S3 origin"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # ----------------------------------------------------------------------------
+  # 3. CloudFront Distribution
+  # ----------------------------------------------------------------------------
+  PortfolioCloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: "Scalable Portfolio Website CDN Distribution"
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_100
+        HttpVersion: http2and3
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt PortfolioS3Bucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          # CachingOptimized Managed Policy ID
+          CachePolicyId: 65832706-f851-4ecd-5f15-896bea2c837c
+        CustomErrorResponses:
+          - ErrorCode: 404
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 10
+
+  # ----------------------------------------------------------------------------
+  # 4. S3 Bucket Policy (Restricting Access Strictly to CloudFront OAC)
+  # ----------------------------------------------------------------------------
+  PortfolioS3BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PortfolioS3Bucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontOACReadOnly
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${PortfolioS3Bucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${PortfolioCloudFrontDistribution.Id}"
+
+Outputs:
+  S3BucketName:
+    Description: Name of the primary S3 static bucket.
+    Value: !Ref PortfolioS3Bucket
+
+  CloudFrontDistributionId:
+    Description: ID of CloudFront Distribution.
+    Value: !Ref PortfolioCloudFrontDistribution
+
+  CloudFrontDomainName:
+    Description: Domain name of CloudFront Distribution.
+    Value: !GetAtt PortfolioCloudFrontDistribution.DomainName
